@@ -1,0 +1,15 @@
+Raspberry Pi 5 Model B Rev 1.1
+aarch64
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Python 3.12.3
+Source base revision: fa58f82b9d1bcfc64b3b1469f95865e083101af8
+MNIST SHA-256
+bb4813b12a37b1afec37b305bd60ba99bc64ef1addf61c82157ace9812fa7439
+CPU governor: ondemand
+CPU affinity order: 2, 3, 1, 0. Batches: 64 queries per worker. Timed checkpoint writes excluded.
+               total        used        free      shared  buff/cache   available
+Mem:            7933         855        2358          30        4941        7077
+Swap:           1023           0        1023
+NumPy 2.0.2 SciPy 1.13.1 scikit-learn 1.6.1
+Thread pools: [('openblas', 1), ('openmp', 1)]

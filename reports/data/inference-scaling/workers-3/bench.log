@@ -1,0 +1,22 @@
+scikit-learn 1.6.1. CPU order (2, 3, 1). All 60,000 training rows per model.
+Starting Assembly uint8, no norms, 10000 images
+Progress Assembly uint8, no norms: 192/10000 images in 0.0 s
+Progress Assembly uint8, no norms: 10000/10000 images in 2.1 s
+Completed Assembly uint8, no norms, 10000: 2.0574 s, 9688/10000 correct
+Starting Assembly uint8, prepared norms, 10000 images
+Progress Assembly uint8, prepared norms: 192/10000 images in 0.0 s
+Progress Assembly uint8, prepared norms: 10000/10000 images in 2.1 s
+Completed Assembly uint8, prepared norms, 10000: 2.0834 s, 9688/10000 correct
+Available memory before loading: 6998.2 MiB
+Starting Assembly float32, 10000 images
+Progress Assembly float32: 192/10000 images in 0.2 s
+Progress Assembly float32: 10000/10000 images in 11.8 s
+Completed Assembly float32, 10000: 11.7949 s, 9688/10000 correct
+Starting Scikit-learn float32, 10000 images
+Progress Scikit-learn float32: 192/10000 images in 1.0 s
+Progress Scikit-learn float32: 10000/10000 images in 53.4 s
+Completed Scikit-learn float32, 10000: 53.4014 s, 9688/10000 correct
+Agreement Assembly uint8, no norms vs scikit-learn, 10000: 10000/10000
+Agreement Assembly uint8, prepared norms vs scikit-learn, 10000: 10000/10000
+Agreement Assembly float32 vs scikit-learn, 10000: 10000/10000
+Complete. Zero swap used by inference process.
