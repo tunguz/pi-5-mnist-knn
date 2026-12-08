@@ -2,6 +2,43 @@
 
 An AArch64 port of the [Pi Zero 2 W MNIST kNN benchmark](https://github.com/tunguz/pi-zero2-mnist-knn). Both platforms use exact Euclidean 5-NN with uniform voting. The benchmarks use all 60,000 MNIST training images and up to all 10,000 test images.
 
+## Optimized Pi 5 vs. Pi Zero 2 W benchmarks
+
+Both optimized builds ran exact Euclidean 5-NN on the same 60,000 MNIST training images in RAM. The timings compare each board with its native assembly build and operating environment. Speedup is the Pi Zero 2 W time divided by the Pi 5 time. Inference speedups use unrounded timings.
+
+### Optimized fit on one pinned core
+
+Median milliseconds across nine timed fits after warm-up on CPU 2. Input arrays were already loaded. Eager fits include squared-norm preparation.
+
+| Fit path | Pi 5 (ms) | Pi Zero 2 W (ms) | Pi 5 speedup |
+|---|---:|---:|---:|
+| Assembly `uint8`, no norms | 0.079 | 0.179 | 2.27× |
+| Assembly `uint8`, eager norms | 4.413 | 27.102 | 6.14× |
+| Assembly `float32`, eager norms | 13.926 | 85.290 | 6.12× |
+
+### Optimized inference by test batch size
+
+Times are in seconds and exclude fit, loading, and normalization. The 1-, 16-, and 128-image results are medians of three runs on CPU 2. The full test set was timed once per method with four pinned workers.
+
+| Test images | Inference path | Pi 5 (s) | Pi Zero 2 W (s) | Pi 5 speedup |
+|---:|---|---:|---:|---:|
+| 1 | Assembly `uint8`, no norms | 0.0018 | 0.0296 | 16.68× |
+| 1 | Assembly `uint8`, prepared norms | 0.0017 | 0.0296 | 16.93× |
+| 1 | Assembly `float32` | 0.0066 | 0.0595 | 8.95× |
+| 16 | Assembly `uint8`, no norms | 0.0123 | 0.2735 | 22.26× |
+| 16 | Assembly `uint8`, prepared norms | 0.0124 | 0.2720 | 21.88× |
+| 16 | Assembly `float32` | 0.0658 | 0.7225 | 10.98× |
+| 128 | Assembly `uint8`, no norms | 0.0769 | 2.0175 | 26.25× |
+| 128 | Assembly `uint8`, prepared norms | 0.0776 | 2.0039 | 25.83× |
+| 128 | Assembly `float32` | 0.4235 | 5.3979 | 12.75× |
+| 10,000 | Assembly `uint8`, no norms | 1.7719 | 40.8128 | 23.03× |
+| 10,000 | Assembly `uint8`, prepared norms | 1.7667 | 40.4824 | 22.91× |
+| 10,000 | Assembly `float32` | 10.0776 | 161.9440 | 16.07× |
+
+All three methods on both boards produced identical labels and correctly classified **9,688 of 10,000 images (96.88%)**.
+
+[Pi 5 optimization report](https://github.com/tunguz/pi-5-mnist-knn/blob/48f49f03b4a9c86f3f24d7d4155d8527c762759b/reports/optimization.md) · [Pi Zero 2 W optimization report](https://github.com/tunguz/pi-zero2-mnist-knn/blob/6c1be5d619e53eef8a200b394c0a92b1f0a8ff33/reports/zero2-optimization.md)
+
 ## Pi 5 optimization benchmarks
 
 The original and optimized kernels ran on the same Pi 5 with all 60,000 training images in RAM. The optimized kernels reached at least **2×** in **14 of 15** inference cases, with identical predictions and **96.88%** accuracy on the full test set. Fit times stayed close to baseline.
