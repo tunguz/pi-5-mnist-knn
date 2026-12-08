@@ -1,0 +1,19 @@
+MNIST SHA-256
+bb4813b12a37b1afec37b305bd60ba99bc64ef1addf61c82157ace9812fa7439
+System
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+aarch64
+Architecture:                            aarch64
+CPU(s):                                  4
+Model name:                              Cortex-A76
+CPU max MHz:                             2400.0000
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+               total        used        free      shared  buff/cache   available
+Mem:            7933         851        2384          30        4919        7082
+Swap:           1023           0        1023
+Governor: ondemand
+Starting CPU temperature (millidegrees C): 53450
+Python 3.12.3
+NumPy 2.0.2 SciPy 1.13.1 scikit-learn 1.6.1
+Thread pools: [('openblas', '0.3.27', 1), ('openmp', None, 1)]

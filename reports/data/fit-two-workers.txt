@@ -1,0 +1,15 @@
+scikit-learn 1.6.1, NumPy 2.0.2; assembly on [2, 3], scikit-learn on [2]
+Nine fits per case after warm-up with alternating implementation order.
+uint8 zero-copy assembly: median 0.078 ms, range 0.043–0.086 ms; major faults 0
+  0.043, 0.086, 0.078, 0.045, 0.085, 0.075, 0.044, 0.084, 0.083
+uint8 assembly with norms: median 4.929 ms, range 4.000–5.178 ms; major faults 0
+  4.000, 4.804, 5.015, 4.320, 5.003, 4.929, 4.108, 5.178, 5.106
+uint8 scikit-learn: median 5.820 ms, range 5.607–5.960 ms; major faults 0
+  5.832, 5.960, 5.626, 5.820, 5.913, 5.607, 5.802, 5.917, 5.671
+uint8 process swap: 0 KiB
+Available memory before loading: 6895.3 MiB
+float32 assembly with norms: median 15.372 ms, range 15.130–17.008 ms; major faults 0
+  15.141, 17.008, 15.312, 16.333, 15.130, 16.253, 15.372, 15.892, 15.372
+float32 scikit-learn: median 21.884 ms, range 21.744–22.700 ms; major faults 0
+  21.884, 22.700, 21.755, 22.666, 21.755, 22.623, 21.746, 22.617, 21.744
+float32 process swap: 0 KiB

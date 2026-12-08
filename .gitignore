@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.so
+*.o
+*.npz
+*.npy
+.venv/
+.build-deps/
+.benchmark-runs/
