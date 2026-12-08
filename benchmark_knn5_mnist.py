@@ -128,12 +128,12 @@ def predict_batch(predict, queries):
 
 def verify_against_numpy(functions, prepared, pool=None, *, check_predictions=True):
     rng = np.random.default_rng(42)
-    pixels = rng.integers(0, 256, size=(257, PIXELS), dtype=np.uint8)
+    pixels = rng.integers(0, 256, size=(529, PIXELS), dtype=np.uint8)
     buffer = np.empty(pixels.size + 1, dtype=np.uint8)
     unaligned = buffer[1:].reshape(pixels.shape)
     np.copyto(unaligned, pixels)
     cases = [
-        (unaligned, rng.integers(0, 10, len(pixels), dtype=np.uint8), pixels[[0, 97, 256]]),
+        (unaligned, rng.integers(0, 10, len(pixels), dtype=np.uint8), pixels[[0, 97, 528]]),
         (np.zeros((9, PIXELS), dtype=np.uint8), np.array([2, 1, 2, 1, 9, 9, 9, 9, 9], dtype=np.uint8),
          np.full((1, PIXELS), 255, dtype=np.uint8)),
     ]
@@ -161,6 +161,9 @@ def verify_against_numpy(functions, prepared, pool=None, *, check_predictions=Tr
             if check_predictions:
                 _, predicted = predict_batch(predict, queries)
                 np.testing.assert_array_equal(predicted, expected_labels)
+                batch_rows = np.arange(67) % len(queries)
+                _, batch = predict_batch(predict, queries[batch_rows])
+                np.testing.assert_array_equal(batch, np.asarray(expected_labels)[batch_rows])
         deferred = np.empty_like(norms)
         assert prepare(ct.byref(bare_model), deferred) == 0
         assert bare_model.norms == deferred.ctypes.data

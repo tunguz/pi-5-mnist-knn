@@ -1,0 +1,26 @@
+CPU 2, scikit-learn 1.6.1, 60,000 training images, first 64 test images.
+Float32 checks passed: exact fixture distances, offset data, block tails, and invalid queries.
+Assembly uint8, no norms, run 1: 0.039 s
+Assembly uint8, prepared norms, run 1: 0.039 s
+Assembly uint8, prepared norms, run 2: 0.039 s
+Assembly uint8, no norms, run 2: 0.039 s
+Assembly uint8, no norms, run 3: 0.039 s
+Assembly uint8, prepared norms, run 3: 0.039 s
+Assembly uint8, no norms: median 0.039 s; accuracy 63/64
+Assembly uint8, prepared norms: median 0.039 s; accuracy 63/64
+Available memory before loading: 6928.2 MiB
+Assembly float32, run 1: 0.213 s
+Scikit-learn float32, run 1: 0.504 s
+Scikit-learn float32, run 2: 0.486 s
+Assembly float32, run 2: 0.213 s
+Assembly float32, run 3: 0.212 s
+Scikit-learn float32, run 3: 0.486 s
+Assembly float32: median 0.213 s; accuracy 63/64
+Scikit-learn float32: median 0.486 s; accuracy 63/64
+Assembly uint8, no norms vs scikit-learn: 64/64 labels, 64/64 ordered top-five lists, 320/320 neighbors in common, maximum distance error 3.6130152e-07
+Assembly uint8, no norms: scikit-learn time / assembly time = 12.531x
+Assembly uint8, prepared norms vs scikit-learn: 64/64 labels, 64/64 ordered top-five lists, 320/320 neighbors in common, maximum distance error 3.6130152e-07
+Assembly uint8, prepared norms: scikit-learn time / assembly time = 12.419x
+Assembly float32 vs scikit-learn: 64/64 labels, 64/64 ordered top-five lists, 320/320 neighbors in common, maximum distance error 6.7812346e-07
+Assembly float32: scikit-learn time / assembly time = 2.281x
+Inference benchmark swap: 0 KiB.

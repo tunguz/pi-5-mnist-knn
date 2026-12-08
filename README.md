@@ -1,10 +1,51 @@
 # MNIST kNN on the Raspberry Pi 5
 
-An AArch64 port of the [Pi Zero 2 W MNIST kNN benchmark](https://github.com/tunguz/pi-zero2-mnist-knn). Both platforms use exhaustive Euclidean 5-NN with uniform voting. The benchmarks use all 60,000 MNIST training images and up to all 10,000 test images.
+An AArch64 port of the [Pi Zero 2 W MNIST kNN benchmark](https://github.com/tunguz/pi-zero2-mnist-knn). Both platforms use exact Euclidean 5-NN with uniform voting. The benchmarks use all 60,000 MNIST training images and up to all 10,000 test images.
+
+## Pi 5 optimization benchmarks
+
+The original and optimized kernels ran on the same Pi 5 with all 60,000 training images in RAM. The optimized kernels reached at least **2×** in **14 of 15** inference cases, with identical predictions and **96.88%** accuracy on the full test set. Fit times stayed close to baseline.
+
+### Inference before and after optimization
+
+Assembly cells show baseline → optimized seconds, followed by the speedup in parentheses. The smaller cases are three-run medians on one pinned core. The 10,000-image results are one timed pass per method on four pinned workers. The 64-image case comes from the neighbor diagnostic.
+
+| Test images | Assembly `uint8`, no norms | Assembly `uint8`, prepared norms | Assembly `float32` | scikit-learn `float32`, optimized suite (s) | Correct, all methods |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 0.0034 → 0.0018 (1.93×) | 0.0037 → 0.0017 (2.10×) | 0.0140 → 0.0066 (2.10×) | 0.0944 | 1/1 |
+| 16 | 0.0336 → 0.0123 (2.73×) | 0.0310 → 0.0124 (2.49×) | 0.1321 → 0.0658 (2.01×) | 0.1821 | 16/16 |
+| 64 | 0.1280 → 0.0390 (3.28×) | 0.1170 → 0.0390 (3.00×) | 0.5030 → 0.2130 (2.36×) | 0.4860 | 63/64 |
+| 128 | 0.2558 → 0.0769 (3.33×) | 0.2323 → 0.0776 (2.99×) | 1.0043 → 0.4235 (2.37×) | 0.8953 | 126/128 |
+| 10,000 | 5.4670 → 1.7719 (3.09×) | 6.0454 → 1.7667 (3.42×) | 27.7574 → 10.0776 (2.75×) | 73.5412 | 9,688/10,000 |
+
+### Paired fit before and after optimization
+
+Cells show baseline → optimized median milliseconds and the speedup. In the two-worker case, norm preparation used CPUs 2 and 3. The zero-copy fit and scikit-learn each used CPU 2.
+
+| Fit path | One assembly worker, baseline → optimized (speedup) | Two assembly workers, baseline → optimized (speedup) |
+|---|---:|---:|
+| Assembly `uint8`, no norms | 0.076 → 0.079 (0.96×) | 0.075 → 0.082 (0.91×) |
+| Assembly `uint8`, eager norms | 4.408 → 4.413 (1.00×) | 4.846 → 4.816 (1.01×) |
+| scikit-learn `uint8` | 5.795 → 5.757 (1.01×) | 5.767 → 5.850 (0.99×) |
+| Assembly `float32`, eager norms | 13.969 → 13.926 (1.00×) | 15.277 → 15.254 (1.00×) |
+| scikit-learn `float32` | 21.932 → 21.853 (1.00×) | 21.860 → 21.869 (1.00×) |
+
+### Fit with one to four workers before and after optimization
+
+This separate worker sweep reports baseline → optimized median milliseconds and speedup. Deferred totals include the fit and the later norm pass.
+
+| Workers | Assembly `uint8`, no norms | Assembly `uint8`, eager norms | Assembly `uint8`, deferred total | Assembly `float32`, eager norms |
+|---:|---:|---:|---:|---:|
+| 1 | 0.044 → 0.045 (0.98×) | 3.477 → 3.467 (1.00×) | 3.492 → 3.472 (1.01×) | 13.871 → 13.898 (1.00×) |
+| 2 | 0.120 → 0.121 (0.99×) | 4.099 → 4.063 (1.01×) | 4.123 → 3.991 (1.03×) | 15.207 → 15.231 (1.00×) |
+| 3 | 0.133 → 0.135 (0.99×) | 4.536 → 4.565 (0.99×) | 4.513 → 4.541 (0.99×) | 16.538 → 16.595 (1.00×) |
+| 4 | 0.225 → 0.199 (1.13×) | 4.759 → 4.749 (1.00×) | 4.681 → 4.651 (1.01×) | 17.525 → 17.562 (1.00×) |
+
+[Optimization report and methodology](reports/optimization.md) · [Baseline raw results](reports/data/optimization/baseline) · [Optimized raw results](reports/data/optimization/optimized)
 
 ## Pi 5 vs. Pi Zero 2 W benchmarks
 
-All runs used the same 60,000 MNIST training images in RAM and scikit-learn 1.6.1. The Pi Zero 2 W timings come from its earlier benchmark runs.
+All runs used the same 60,000 MNIST training images in RAM and scikit-learn 1.6.1. The Pi Zero 2 W timings come from its earlier benchmark runs. The tables in this section use the original Pi 5 port.
 
 ### Fit on one pinned core
 

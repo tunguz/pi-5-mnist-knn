@@ -1,0 +1,2 @@
+Correctness checks passed: fit norms, failed fit, NumPy distances, unaligned input, and ties.
+Assembly checks passed: conversion, known norms, invalid labels, and nonfinite data.
