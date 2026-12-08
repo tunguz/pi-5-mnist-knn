@@ -1,0 +1,57 @@
+scikit-learn 1.6.1. CPU order (2, 3, 1, 0). All 60,000 training rows per model.
+Starting Assembly uint8, no norms, 1 images
+Completed Assembly uint8, no norms, 1: 0.0018 s, 1/1 correct
+Starting Assembly uint8, prepared norms, 1 images
+Completed Assembly uint8, prepared norms, 1: 0.0017 s, 1/1 correct
+Starting Assembly uint8, no norms, 16 images
+Completed Assembly uint8, no norms, 16: 0.0123 s, 16/16 correct
+Starting Assembly uint8, prepared norms, 16 images
+Completed Assembly uint8, prepared norms, 16: 0.0125 s, 16/16 correct
+Starting Assembly uint8, no norms, 128 images
+Completed Assembly uint8, no norms, 128: 0.0768 s, 126/128 correct
+Starting Assembly uint8, prepared norms, 128 images
+Completed Assembly uint8, prepared norms, 128: 0.0776 s, 126/128 correct
+Available memory before loading: 6951.2 MiB
+Starting Assembly float32, 1 images
+Completed Assembly float32, 1: 0.0066 s, 1/1 correct
+Starting Scikit-learn float32, 1 images
+Completed Scikit-learn float32, 1: 0.0959 s, 1/1 correct
+Starting Assembly float32, 16 images
+Completed Assembly float32, 16: 0.0657 s, 16/16 correct
+Starting Scikit-learn float32, 16 images
+Completed Scikit-learn float32, 16: 0.1860 s, 16/16 correct
+Starting Assembly float32, 128 images
+Completed Assembly float32, 128: 0.4234 s, 126/128 correct
+Starting Scikit-learn float32, 128 images
+Completed Scikit-learn float32, 128: 0.9119 s, 126/128 correct
+Starting Assembly uint8, no norms, 10000 images
+Progress Assembly uint8, no norms: 256/10000 images in 0.0 s
+Progress Assembly uint8, no norms: 10000/10000 images in 1.8 s
+Completed Assembly uint8, no norms, 10000: 1.7787 s, 9688/10000 correct
+Starting Assembly uint8, prepared norms, 10000 images
+Progress Assembly uint8, prepared norms: 256/10000 images in 0.0 s
+Progress Assembly uint8, prepared norms: 10000/10000 images in 1.8 s
+Completed Assembly uint8, prepared norms, 10000: 1.8090 s, 9688/10000 correct
+Available memory before loading: 6975.3 MiB
+Starting Assembly float32, 10000 images
+Progress Assembly float32: 256/10000 images in 0.2 s
+Progress Assembly float32: 10000/10000 images in 10.8 s
+Completed Assembly float32, 10000: 10.8299 s, 9688/10000 correct
+Starting Scikit-learn float32, 10000 images
+Progress Scikit-learn float32: 256/10000 images in 1.9 s
+Progress Scikit-learn float32: 7936/10000 images in 58.6 s
+Progress Scikit-learn float32: 10000/10000 images in 73.8 s
+Completed Scikit-learn float32, 10000: 73.8353 s, 9688/10000 correct
+Agreement Assembly uint8, no norms vs scikit-learn, 1: 1/1
+Agreement Assembly uint8, prepared norms vs scikit-learn, 1: 1/1
+Agreement Assembly float32 vs scikit-learn, 1: 1/1
+Agreement Assembly uint8, no norms vs scikit-learn, 16: 16/16
+Agreement Assembly uint8, prepared norms vs scikit-learn, 16: 16/16
+Agreement Assembly float32 vs scikit-learn, 16: 16/16
+Agreement Assembly uint8, no norms vs scikit-learn, 128: 128/128
+Agreement Assembly uint8, prepared norms vs scikit-learn, 128: 128/128
+Agreement Assembly float32 vs scikit-learn, 128: 128/128
+Agreement Assembly uint8, no norms vs scikit-learn, 10000: 10000/10000
+Agreement Assembly uint8, prepared norms vs scikit-learn, 10000: 10000/10000
+Agreement Assembly float32 vs scikit-learn, 10000: 10000/10000
+Complete. Zero swap used by inference process.

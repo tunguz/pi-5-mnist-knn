@@ -1,0 +1,10 @@
+scikit-learn 1.6.1; pinned to CPU 2
+uint8 n_jobs=1: median 5.572 ms, range 5.530–5.657 ms
+uint8 n_jobs=2: median 5.569 ms, range 5.539–5.616 ms
+uint8 n_jobs=3: median 5.558 ms, range 5.525–5.630 ms
+uint8 n_jobs=4: median 5.557 ms, range 5.526–5.595 ms
+Available memory before loading: 6933.0 MiB
+float32 n_jobs=1: median 22.543 ms, range 22.506–22.562 ms
+float32 n_jobs=2: median 22.541 ms, range 22.515–22.581 ms
+float32 n_jobs=3: median 22.537 ms, range 22.514–22.547 ms
+float32 n_jobs=4: median 22.531 ms, range 22.520–22.597 ms
