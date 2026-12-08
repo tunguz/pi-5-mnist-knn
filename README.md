@@ -10,13 +10,13 @@ All runs used the same 60,000 MNIST training images in RAM and scikit-learn 1.6.
 
 Median milliseconds across nine fits after warm-up. Each method ran on CPU 2 with data already loaded. Eager assembly fits include squared-norm computation.
 
-| Fit path | Pi 5 (ms) | Pi Zero 2 W (ms) | Pi 5 speedup over Zero 2 W |
-|---|---:|---:|---:|
-| Assembly `uint8`, no norms | 0.079 | 0.335 | 4.24× |
-| Assembly `uint8`, eager norms | 4.410 | 27.162 | 6.16× |
-| scikit-learn `uint8` | 5.775 | 24.942 | 4.32× |
-| Assembly `float32`, eager norms | 13.879 | 85.641 | 6.17× |
-| scikit-learn `float32` | 22.123 | 165.677 | 7.49× |
+| Fit path | Pi 5 (ms) | Pi Zero 2 W (ms) | Pi 5 speedup over Zero 2 W | Pi 5 speedup vs. same-dtype scikit-learn |
+|---|---:|---:|---:|---:|
+| Assembly `uint8`, no norms | 0.079 | 0.335 | 4.24× | 73.1× |
+| Assembly `uint8`, eager norms | 4.410 | 27.162 | 6.16× | 1.31× |
+| scikit-learn `uint8` | 5.775 | 24.942 | 4.32× | — |
+| Assembly `float32`, eager norms | 13.879 | 85.641 | 6.17× | 1.59× |
+| scikit-learn `float32` | 22.123 | 165.677 | 7.49× | — |
 
 ### Inference
 
