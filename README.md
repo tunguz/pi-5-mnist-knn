@@ -33,7 +33,18 @@ Times are in seconds and exclude fit and data preparation. Batches of 1, 16, and
 | 10,000 | Pi 5 | **5.4864** | 5.9419 | 27.6592 | 75.5620 | 9,688/10,000 |
 | 10,000 | Pi Zero 2 W | 114.6751 | 137.2111 | 463.1361 | 541.8264 | 9,688/10,000 |
 
-All methods on both boards produced identical labels and reached **96.88%** accuracy on the full test set. On that set, the Pi 5's fastest assembly path was **20.90× faster** than the equivalent Pi Zero 2 W run and **13.77× faster** than scikit-learn on the Pi 5.
+All methods on both boards produced identical labels and reached **96.88%** accuracy on the full test set.
+
+#### Full 10,000-image inference speedups
+
+Each speedup divides the baseline time by the Pi 5 method's time. The Pi Zero 2 W baseline uses the same method as the Pi 5 row.
+
+| Pi 5 method | Speedup vs. same method on Pi Zero 2 W | Speedup vs. Pi 5 scikit-learn `float32` |
+|---|---:|---:|
+| Assembly `uint8`, no norms | 20.90× | 13.77× |
+| Assembly `uint8`, prepared norms | 23.09× | 12.72× |
+| Assembly `float32` | 16.74× | 2.73× |
+| scikit-learn `float32` | 7.17× | 1.00× |
 
 ### Fit with one to four workers
 
