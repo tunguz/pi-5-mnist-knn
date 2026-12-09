@@ -2,6 +2,21 @@
 
 An AArch64 port of the [Pi Zero 2 W MNIST kNN benchmark](https://github.com/tunguz/pi-zero2-mnist-knn). Both platforms use exact Euclidean 5-NN with uniform voting. The benchmarks use all 60,000 MNIST training images and up to all 10,000 test images.
 
+## Full MNIST int8 neural network
+
+The 784 → 64 → 10 network was trained on all 60,000 MNIST training images. Both builds used the same exported weights and all 10,000 test images. The packed AArch64 NEON SDOT kernel computes four output neurons together, sharing input loads.
+
+| Pinned cores | Original (s) | Packed (s) | Speedup | Accuracy in both builds |
+|---:|---:|---:|---:|---:|
+| 1 | 0.0449 | 0.0127 | 3.55× | 9,757/10,000 (97.57%) |
+| 2 | 0.0234 | 0.0073 | 3.20× | 9,757/10,000 (97.57%) |
+| 3 | 0.0160 | 0.0052 | 3.08× | 9,757/10,000 (97.57%) |
+| 4 | 0.0122 | 0.0042 | 2.93× | 9,757/10,000 (97.57%) |
+
+Times are medians of three full passes in 128-image batches. Each original and packed pair ran in the same session. Every prediction and all 100,000 integer class scores matched the NumPy reference on every pass.
+
+[Source and reproduction commands](benchmarks/int8-network/README.md) · [Raw results](benchmarks/int8-network/results) · [Comparison across all three boards](https://github.com/tunguz/pico2-mnist-benchmarks#full-10000-image-int8-comparison)
+
 ## Gemini Neon 4 benchmarks
 
 The Pi 5 uses the `combined_box` kernels. They screen candidates in 64-row training blocks using NEON dot products over a pooled central region, then compute full squared distances for the surviving rows. `combined_full` pools across the whole image and was faster for single-core `float32` batches.
