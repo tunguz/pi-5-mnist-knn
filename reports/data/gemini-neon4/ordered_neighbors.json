@@ -1,0 +1,157 @@
+{
+  "uint8, no norms": {
+    "current": {
+      "checked_queries": 10000,
+      "same_ordered_indices": 10000,
+      "max_absolute_squared_distance_error": 0.0
+    },
+    "combined_full": {
+      "checked_queries": 10000,
+      "same_ordered_indices": 10000,
+      "max_absolute_squared_distance_error": 0.0
+    },
+    "combined_box": {
+      "checked_queries": 10000,
+      "same_ordered_indices": 10000,
+      "max_absolute_squared_distance_error": 0.0
+    }
+  },
+  "uint8, prepared norms": {
+    "current": {
+      "checked_queries": 10000,
+      "same_ordered_indices": 10000,
+      "max_absolute_squared_distance_error": 0.0
+    },
+    "combined_full": {
+      "checked_queries": 10000,
+      "same_ordered_indices": 10000,
+      "max_absolute_squared_distance_error": 0.0
+    },
+    "combined_box": {
+      "checked_queries": 10000,
+      "same_ordered_indices": 10000,
+      "max_absolute_squared_distance_error": 0.0
+    }
+  },
+  "float32": {
+    "current": {
+      "checked_queries": 10000,
+      "same_ordered_indices": 10000,
+      "max_absolute_squared_distance_error": 0.0
+    },
+    "combined_full": {
+      "checked_queries": 10000,
+      "same_ordered_indices": 10000,
+      "max_absolute_squared_distance_error": 0.0
+    },
+    "combined_box": {
+      "checked_queries": 10000,
+      "same_ordered_indices": 10000,
+      "max_absolute_squared_distance_error": 0.0
+    }
+  },
+  "float32 supplemental fixtures": {
+    "offset=0, spread=1": {
+      "current": {
+        "checked_queries": 65,
+        "same_ordered_indices": 65,
+        "max_absolute_squared_distance_error": 0.0
+      },
+      "combined_full": {
+        "checked_queries": 65,
+        "same_ordered_indices": 65,
+        "max_absolute_squared_distance_error": 0.0
+      },
+      "combined_box": {
+        "checked_queries": 65,
+        "same_ordered_indices": 65,
+        "max_absolute_squared_distance_error": 0.0
+      }
+    },
+    "offset=16384, spread=0.03125": {
+      "current": {
+        "checked_queries": 65,
+        "same_ordered_indices": 65,
+        "max_absolute_squared_distance_error": 0.0
+      },
+      "combined_full": {
+        "checked_queries": 65,
+        "same_ordered_indices": 65,
+        "max_absolute_squared_distance_error": 0.0
+      },
+      "combined_box": {
+        "checked_queries": 65,
+        "same_ordered_indices": 65,
+        "max_absolute_squared_distance_error": 0.0
+      }
+    },
+    "offset=1.04858e+06, spread=0.25": {
+      "current": {
+        "checked_queries": 65,
+        "same_ordered_indices": 65,
+        "max_absolute_squared_distance_error": 0.0
+      },
+      "combined_full": {
+        "checked_queries": 65,
+        "same_ordered_indices": 65,
+        "max_absolute_squared_distance_error": 0.0
+      },
+      "combined_box": {
+        "checked_queries": 65,
+        "same_ordered_indices": 65,
+        "max_absolute_squared_distance_error": 0.0
+      }
+    },
+    "offset=-1.04858e+06, spread=0.25": {
+      "current": {
+        "checked_queries": 65,
+        "same_ordered_indices": 65,
+        "max_absolute_squared_distance_error": 0.0
+      },
+      "combined_full": {
+        "checked_queries": 65,
+        "same_ordered_indices": 65,
+        "max_absolute_squared_distance_error": 0.0
+      },
+      "combined_box": {
+        "checked_queries": 65,
+        "same_ordered_indices": 65,
+        "max_absolute_squared_distance_error": 0.0
+      }
+    },
+    "offset=0, spread=1e-18": {
+      "current": {
+        "checked_queries": 65,
+        "same_ordered_indices": 65,
+        "max_absolute_squared_distance_error": 0.0
+      },
+      "combined_full": {
+        "checked_queries": 65,
+        "same_ordered_indices": 65,
+        "max_absolute_squared_distance_error": 0.0
+      },
+      "combined_box": {
+        "checked_queries": 65,
+        "same_ordered_indices": 65,
+        "max_absolute_squared_distance_error": 0.0
+      }
+    },
+    "offset=0, spread=1e+16": {
+      "current": {
+        "checked_queries": 65,
+        "same_ordered_indices": 65,
+        "max_absolute_squared_distance_error": 0.0
+      },
+      "combined_full": {
+        "checked_queries": 65,
+        "same_ordered_indices": 65,
+        "max_absolute_squared_distance_error": 0.0
+      },
+      "combined_box": {
+        "checked_queries": 65,
+        "same_ordered_indices": 65,
+        "max_absolute_squared_distance_error": 0.0
+      }
+    }
+  }
+}

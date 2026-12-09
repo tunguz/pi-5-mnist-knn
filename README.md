@@ -2,9 +2,37 @@
 
 An AArch64 port of the [Pi Zero 2 W MNIST kNN benchmark](https://github.com/tunguz/pi-zero2-mnist-knn). Both platforms use exact Euclidean 5-NN with uniform voting. The benchmarks use all 60,000 MNIST training images and up to all 10,000 test images.
 
+## Gemini Neon 4 benchmarks
+
+The Pi 5 uses the `combined_box` kernels. They screen candidates in 64-row tiles using NEON dot products over a pooled central region, then compute full squared distances for the survivors. The `combined_full` variant pools across the whole image and was faster for single-core `float32` inference.
+
+### Full 10,000-image inference with four pinned workers
+
+Times are in seconds. All methods used the same 60,000 training images in RAM.
+
+| Assembly path | Before Gemini | combined_full | combined_box | combined_box speedup |
+|---|---:|---:|---:|---:|
+| `uint8`, no norms | 1.8193 | 0.8746 | **0.6402** | 2.84× |
+| `uint8`, prepared norms | 2.3216 | 0.8411 | **0.6297** | 3.69× |
+| `float32` | 11.2177 | 3.4967 | **2.3619** | 4.75× |
+
+Scikit-learn `float32` took 74.8320 s with four workers. Both variants matched its predictions on all 10,000 images and reached **96.88%** accuracy. Both also matched the previous assembly’s ordered neighbors and squared distances on every image.
+
+### Fit on one pinned core
+
+Median milliseconds over nine runs with the training arrays already in RAM. Each scikit-learn fit used the dtype shown in its row.
+
+| Assembly path | Before Gemini | combined_full | combined_box | scikit-learn |
+|---|---:|---:|---:|---:|
+| `uint8`, no norms | 0.068 | 0.020 | 0.020 | 4.630 |
+| `uint8`, prepared norms | 3.754 | 3.573 | 3.518 | 4.824 |
+| `float32`, prepared norms | 14.635 | 13.758 | 13.757 | 20.672 |
+
+[Full benchmark report and reproduction steps](reports/gemini-neon4.md) · [Raw timings and predictions](reports/data/gemini-neon4)
+
 ## Optimized Pi 5 vs. Pi Zero 2 W benchmarks
 
-Both optimized builds ran exact Euclidean 5-NN on the same 60,000 MNIST training images in RAM. The timings compare each board with its native assembly build and operating environment. Cross-board speedups divide the Pi Zero 2 W time by the Pi 5 time. Speedups vs. scikit-learn divide the scikit-learn time by the method time on the same board. The optimized assembly and scikit-learn 1.6.1 benchmarks on both boards were refreshed on December 8, 2026, using the same dataset, CPU pinning, and inference batch sizes.
+These cross-board results use the Pi 5 build from before Gemini Neon 4. Both optimized builds ran exact Euclidean 5-NN on the same 60,000 MNIST training images in RAM. The timings compare each board with its native assembly build and operating environment. Cross-board speedups divide the Pi Zero 2 W time by the Pi 5 time. Speedups vs. scikit-learn divide the scikit-learn time by the method time on the same board. The optimized assembly and scikit-learn 1.6.1 benchmarks on both boards were refreshed on December 8, 2026, using the same dataset, CPU pinning, and inference batch sizes.
 
 ### Optimized fit on one pinned core
 
@@ -49,7 +77,7 @@ The three assembly methods and scikit-learn produced identical labels across bot
 
 ## Full MNIST inference scaling
 
-Each run predicted all 10,000 test images against 60,000 in-memory training images. Workers were pinned in the order **2, 3, 1, 0**, with 64 queries per worker per batch and one BLAS and OpenMP thread per worker. The 1-, 2-, and 3-worker columns are new measurements. The 4-worker column uses the previously measured full-set run on each board with the same batch size and pinning.
+These cross-board scaling results use the Pi 5 build from before Gemini Neon 4. Each run predicted all 10,000 test images against 60,000 in-memory training images. Workers were pinned in the order **2, 3, 1, 0**, with 64 queries per worker per batch and one BLAS and OpenMP thread per worker. The 1-, 2-, and 3-worker columns are new measurements. The 4-worker column uses the previously measured full-set run on each board with the same batch size and pinning.
 
 Times are in seconds. Parentheses show speedup relative to one worker for the same method on the same board. Fit, loading, normalization, and checkpoint writes are outside the timed inference.
 
@@ -182,7 +210,7 @@ Median milliseconds from a separate set of fit runs. The deferred total includes
 | [knn5.h](knn5.h) and [knn5_api.c](knn5_api.c) | Native API, training-block scheduling, and uniform voting |
 | [benchmarks](benchmarks) | Fit, norm-mode, and inference benchmark entry points |
 
-The `uint8` path keeps exact integer distances and supports optional squared norms. The `float32` path computes distances from direct differences. Equal distances favor lower training indices, and tied votes favor lower digit labels. Batched prediction uses training blocks of 512 rows for `uint8` or 128 rows for `float32`.
+The `uint8` path keeps exact integer distances and supports optional squared norms. The `float32` path computes distances from direct differences. Equal distances favor lower training indices, and tied votes favor lower digit labels. Batched prediction screens training rows in blocks of 64 for both dtypes.
 
 ## Reproduce on a Pi 5
 

@@ -1,0 +1,10 @@
+uint8, no norms current {'checked_queries': 10000, 'same_ordered_indices': 10000, 'max_absolute_squared_distance_error': 0.0}
+uint8, no norms combined_full {'checked_queries': 10000, 'same_ordered_indices': 10000, 'max_absolute_squared_distance_error': 0.0}
+uint8, no norms combined_box {'checked_queries': 10000, 'same_ordered_indices': 10000, 'max_absolute_squared_distance_error': 0.0}
+uint8, prepared norms current {'checked_queries': 10000, 'same_ordered_indices': 10000, 'max_absolute_squared_distance_error': 0.0}
+uint8, prepared norms combined_full {'checked_queries': 10000, 'same_ordered_indices': 10000, 'max_absolute_squared_distance_error': 0.0}
+uint8, prepared norms combined_box {'checked_queries': 10000, 'same_ordered_indices': 10000, 'max_absolute_squared_distance_error': 0.0}
+float32 current {'checked_queries': 10000, 'same_ordered_indices': 10000, 'max_absolute_squared_distance_error': 0.0}
+float32 combined_full {'checked_queries': 10000, 'same_ordered_indices': 10000, 'max_absolute_squared_distance_error': 0.0}
+float32 combined_box {'checked_queries': 10000, 'same_ordered_indices': 10000, 'max_absolute_squared_distance_error': 0.0}
+EXIT 0
