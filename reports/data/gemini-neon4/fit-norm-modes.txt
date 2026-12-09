@@ -1,0 +1,24 @@
+Pinned core order: (2, 3, 1, 0); 9 timed fits per case after warm-up.
+
+uint8 fits
+none     1 workers | fit   0.044 ms | prep   0.000 ms | total   0.044 ms [0.019, 0.047] | major faults 0
+none     2 workers | fit   0.117 ms | prep   0.000 ms | total   0.117 ms [0.074, 0.136] | major faults 0
+none     3 workers | fit   0.143 ms | prep   0.000 ms | total   0.143 ms [0.123, 0.288] | major faults 0
+none     4 workers | fit   0.198 ms | prep   0.000 ms | total   0.198 ms [0.179, 0.302] | major faults 0
+eager    1 workers | fit   3.475 ms | prep   0.000 ms | total   3.475 ms [3.446, 3.550] | major faults 0
+eager    2 workers | fit   4.080 ms | prep   0.000 ms | total   4.080 ms [3.908, 4.227] | major faults 0
+eager    3 workers | fit   4.618 ms | prep   0.000 ms | total   4.618 ms [4.235, 4.736] | major faults 0
+eager    4 workers | fit   4.720 ms | prep   0.000 ms | total   4.720 ms [4.581, 4.880] | major faults 0
+deferred 1 workers | fit   0.041 ms | prep   3.452 ms | total   3.495 ms [3.468, 3.676] | major faults 0
+deferred 2 workers | fit   0.041 ms | prep   4.052 ms | total   4.095 ms [3.813, 4.198] | major faults 0
+deferred 3 workers | fit   0.042 ms | prep   4.483 ms | total   4.527 ms [4.315, 4.776] | major faults 0
+deferred 4 workers | fit   0.034 ms | prep   4.588 ms | total   4.622 ms [4.535, 4.725] | major faults 0
+Serial norms matched for all prepared cases; swap 0 KiB.
+Available memory before loading: 7013.0 MiB
+
+float32 fits
+eager    1 workers | fit  13.873 ms | prep   0.000 ms | total  13.873 ms [13.845, 13.927] | major faults 0
+eager    2 workers | fit  15.462 ms | prep   0.000 ms | total  15.462 ms [15.101, 15.809] | major faults 0
+eager    3 workers | fit  16.850 ms | prep   0.000 ms | total  16.850 ms [16.592, 17.018] | major faults 0
+eager    4 workers | fit  17.544 ms | prep   0.000 ms | total  17.544 ms [17.409, 25.719] | major faults 0
+Serial norms matched for all prepared cases; swap 0 KiB.
