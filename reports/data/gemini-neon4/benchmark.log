@@ -1,0 +1,143 @@
+Correctness checks passed: fit norms, failed fit, NumPy distances, unaligned input, and ties.
+Assembly checks passed: conversion, known norms, invalid labels, and nonfinite data.
+Float32 checks passed: exact fixture distances, offset data, block tails, and invalid queries.
+Correctness fixtures passed for current
+Correctness checks passed: fit norms, failed fit, NumPy distances, unaligned input, and ties.
+Assembly checks passed: conversion, known norms, invalid labels, and nonfinite data.
+Float32 checks passed: exact fixture distances, offset data, block tails, and invalid queries.
+Correctness fixtures passed for combined_full
+Correctness checks passed: fit norms, failed fit, NumPy distances, unaligned input, and ties.
+Assembly checks passed: conversion, known norms, invalid labels, and nonfinite data.
+Float32 checks passed: exact fixture distances, offset data, block tails, and invalid queries.
+Correctness fixtures passed for combined_box
+Data expansion only {'current': 40.044, 'combined_full': 25.295, 'combined_box': 25.227}
+Fit uint8, no norms {'current': 0.068, 'combined_full': 0.02, 'combined_box': 0.02, 'scikit-learn': 4.63}
+Inference uint8, no norms images 1 {'current': 0.001721, 'combined_full': 0.001695, 'combined_box': 0.00171}
+Inference uint8, no norms images 16 {'current': 0.012308, 'combined_full': 0.007604, 'combined_box': 0.006633}
+Inference uint8, no norms images 64 {'current': 0.038769, 'combined_full': 0.019691, 'combined_box': 0.015518}
+Inference uint8, no norms images 128 {'current': 0.076831, 'combined_full': 0.038781, 'combined_box': 0.03001}
+Progress uint8, no norms, combined_full, 1 workers: 64/10000 images in 0.0 s
+Progress uint8, no norms, combined_full, 1 workers: 10000/10000 images in 3.0 s
+Full uint8, no norms, combined_full, 1 workers 3.0016 s 9688/10000 correct 10000/10000 agreement
+Progress uint8, no norms, combined_box, 1 workers: 64/10000 images in 0.0 s
+Progress uint8, no norms, combined_box, 1 workers: 10000/10000 images in 2.3 s
+Full uint8, no norms, combined_box, 1 workers 2.2770 s 9688/10000 correct 10000/10000 agreement
+Progress uint8, no norms, current, 1 workers: 64/10000 images in 0.0 s
+Progress uint8, no norms, current, 1 workers: 10000/10000 images in 6.0 s
+Full uint8, no norms, current, 1 workers 5.9824 s 9688/10000 correct 10000/10000 agreement
+Progress uint8, no norms, combined_box, 2 workers: 128/10000 images in 0.0 s
+Progress uint8, no norms, combined_box, 2 workers: 10000/10000 images in 1.2 s
+Full uint8, no norms, combined_box, 2 workers 1.1526 s 9688/10000 correct 10000/10000 agreement
+Progress uint8, no norms, current, 2 workers: 128/10000 images in 0.0 s
+Progress uint8, no norms, current, 2 workers: 10000/10000 images in 3.0 s
+Full uint8, no norms, current, 2 workers 2.9946 s 9688/10000 correct 10000/10000 agreement
+Progress uint8, no norms, combined_full, 2 workers: 128/10000 images in 0.0 s
+Progress uint8, no norms, combined_full, 2 workers: 10000/10000 images in 1.5 s
+Full uint8, no norms, combined_full, 2 workers 1.5285 s 9688/10000 correct 10000/10000 agreement
+Progress uint8, no norms, current, 3 workers: 192/10000 images in 0.0 s
+Progress uint8, no norms, current, 3 workers: 10000/10000 images in 2.0 s
+Full uint8, no norms, current, 3 workers 2.0472 s 9688/10000 correct 10000/10000 agreement
+Progress uint8, no norms, combined_full, 3 workers: 192/10000 images in 0.0 s
+Progress uint8, no norms, combined_full, 3 workers: 10000/10000 images in 1.0 s
+Full uint8, no norms, combined_full, 3 workers 1.0371 s 9688/10000 correct 10000/10000 agreement
+Progress uint8, no norms, combined_box, 3 workers: 192/10000 images in 0.0 s
+Progress uint8, no norms, combined_box, 3 workers: 10000/10000 images in 0.8 s
+Full uint8, no norms, combined_box, 3 workers 0.7904 s 9688/10000 correct 10000/10000 agreement
+Progress uint8, no norms, combined_full, 4 workers: 256/10000 images in 0.0 s
+Progress uint8, no norms, combined_full, 4 workers: 10000/10000 images in 0.9 s
+Full uint8, no norms, combined_full, 4 workers 0.8746 s 9688/10000 correct 10000/10000 agreement
+Progress uint8, no norms, combined_box, 4 workers: 256/10000 images in 0.0 s
+Progress uint8, no norms, combined_box, 4 workers: 10000/10000 images in 0.6 s
+Full uint8, no norms, combined_box, 4 workers 0.6402 s 9688/10000 correct 10000/10000 agreement
+Progress uint8, no norms, current, 4 workers: 256/10000 images in 0.1 s
+Progress uint8, no norms, current, 4 workers: 10000/10000 images in 1.8 s
+Full uint8, no norms, current, 4 workers 1.8193 s 9688/10000 correct 10000/10000 agreement
+Fit uint8, prepared norms {'current': 3.754, 'combined_full': 3.573, 'combined_box': 3.518, 'scikit-learn': 4.824}
+Inference uint8, prepared norms images 1 {'current': 0.001715, 'combined_full': 0.001709, 'combined_box': 0.001711}
+Inference uint8, prepared norms images 16 {'current': 0.012503, 'combined_full': 0.00761, 'combined_box': 0.006592}
+Inference uint8, prepared norms images 64 {'current': 0.039042, 'combined_full': 0.019613, 'combined_box': 0.015424}
+Inference uint8, prepared norms images 128 {'current': 0.077464, 'combined_full': 0.038711, 'combined_box': 0.02981}
+Progress uint8, prepared norms, combined_box, 1 workers: 64/10000 images in 0.0 s
+Progress uint8, prepared norms, combined_box, 1 workers: 10000/10000 images in 2.3 s
+Full uint8, prepared norms, combined_box, 1 workers 2.2651 s 9688/10000 correct 10000/10000 agreement
+Progress uint8, prepared norms, current, 1 workers: 64/10000 images in 0.0 s
+Progress uint8, prepared norms, current, 1 workers: 10000/10000 images in 6.0 s
+Full uint8, prepared norms, current, 1 workers 6.0186 s 9688/10000 correct 10000/10000 agreement
+Progress uint8, prepared norms, combined_full, 1 workers: 64/10000 images in 0.0 s
+Progress uint8, prepared norms, combined_full, 1 workers: 10000/10000 images in 3.0 s
+Full uint8, prepared norms, combined_full, 1 workers 2.9922 s 9688/10000 correct 10000/10000 agreement
+Progress uint8, prepared norms, current, 2 workers: 128/10000 images in 0.0 s
+Progress uint8, prepared norms, current, 2 workers: 10000/10000 images in 3.0 s
+Full uint8, prepared norms, current, 2 workers 3.0114 s 9688/10000 correct 10000/10000 agreement
+Progress uint8, prepared norms, combined_full, 2 workers: 128/10000 images in 0.0 s
+Progress uint8, prepared norms, combined_full, 2 workers: 10000/10000 images in 1.5 s
+Full uint8, prepared norms, combined_full, 2 workers 1.5209 s 9688/10000 correct 10000/10000 agreement
+Progress uint8, prepared norms, combined_box, 2 workers: 128/10000 images in 0.0 s
+Progress uint8, prepared norms, combined_box, 2 workers: 10000/10000 images in 1.1 s
+Full uint8, prepared norms, combined_box, 2 workers 1.1471 s 9688/10000 correct 10000/10000 agreement
+Progress uint8, prepared norms, combined_full, 3 workers: 192/10000 images in 0.0 s
+Progress uint8, prepared norms, combined_full, 3 workers: 10000/10000 images in 1.0 s
+Full uint8, prepared norms, combined_full, 3 workers 1.0234 s 9688/10000 correct 10000/10000 agreement
+Progress uint8, prepared norms, combined_box, 3 workers: 192/10000 images in 0.0 s
+Progress uint8, prepared norms, combined_box, 3 workers: 10000/10000 images in 0.8 s
+Full uint8, prepared norms, combined_box, 3 workers 0.7914 s 9688/10000 correct 10000/10000 agreement
+Progress uint8, prepared norms, current, 3 workers: 192/10000 images in 0.0 s
+Progress uint8, prepared norms, current, 3 workers: 10000/10000 images in 2.1 s
+Full uint8, prepared norms, current, 3 workers 2.0623 s 9688/10000 correct 10000/10000 agreement
+Progress uint8, prepared norms, combined_box, 4 workers: 256/10000 images in 0.0 s
+Progress uint8, prepared norms, combined_box, 4 workers: 10000/10000 images in 0.6 s
+Full uint8, prepared norms, combined_box, 4 workers 0.6297 s 9688/10000 correct 10000/10000 agreement
+Progress uint8, prepared norms, current, 4 workers: 256/10000 images in 0.1 s
+Progress uint8, prepared norms, current, 4 workers: 10000/10000 images in 2.3 s
+Full uint8, prepared norms, current, 4 workers 2.3216 s 9688/10000 correct 10000/10000 agreement
+Progress uint8, prepared norms, combined_full, 4 workers: 256/10000 images in 0.0 s
+Progress uint8, prepared norms, combined_full, 4 workers: 10000/10000 images in 0.8 s
+Full uint8, prepared norms, combined_full, 4 workers 0.8411 s 9688/10000 correct 10000/10000 agreement
+Fit float32 {'current': 14.635, 'combined_full': 13.758, 'combined_box': 13.757, 'scikit-learn': 20.672}
+Inference float32 images 1 {'current': 0.006852, 'combined_full': 0.005862, 'combined_box': 0.005865, 'scikit-learn': 0.091451}
+Inference float32 images 16 {'current': 0.06536, 'combined_full': 0.022145, 'combined_box': 0.028541, 'scikit-learn': 0.178718}
+Inference float32 images 64 {'current': 0.210785, 'combined_full': 0.040724, 'combined_box': 0.045867, 'scikit-learn': 0.483837}
+Inference float32 images 128 {'current': 0.420134, 'combined_full': 0.079776, 'combined_box': 0.088465, 'scikit-learn': 0.890154}
+Progress float32, current, 1 workers: 64/10000 images in 0.2 s
+Progress float32, current, 1 workers: 10000/10000 images in 33.2 s
+Full float32, current, 1 workers 33.2082 s 9688/10000 correct 10000/10000 agreement
+Progress float32, combined_full, 1 workers: 64/10000 images in 0.0 s
+Progress float32, combined_full, 1 workers: 10000/10000 images in 6.1 s
+Full float32, combined_full, 1 workers 6.1228 s 9688/10000 correct 10000/10000 agreement
+Progress float32, combined_box, 1 workers: 64/10000 images in 0.0 s
+Progress float32, combined_box, 1 workers: 10000/10000 images in 6.7 s
+Full float32, combined_box, 1 workers 6.6731 s 9688/10000 correct 10000/10000 agreement
+Progress float32, combined_full, 2 workers: 128/10000 images in 0.1 s
+Progress float32, combined_full, 2 workers: 10000/10000 images in 3.5 s
+Full float32, combined_full, 2 workers 3.4688 s 9688/10000 correct 10000/10000 agreement
+Progress float32, combined_box, 2 workers: 128/10000 images in 0.1 s
+Progress float32, combined_box, 2 workers: 10000/10000 images in 3.4 s
+Full float32, combined_box, 2 workers 3.4351 s 9688/10000 correct 10000/10000 agreement
+Progress float32, current, 2 workers: 128/10000 images in 0.2 s
+Progress float32, current, 2 workers: 10000/10000 images in 16.7 s
+Full float32, current, 2 workers 16.7004 s 9688/10000 correct 10000/10000 agreement
+Progress float32, combined_box, 3 workers: 192/10000 images in 0.1 s
+Progress float32, combined_box, 3 workers: 10000/10000 images in 2.4 s
+Full float32, combined_box, 3 workers 2.4370 s 9688/10000 correct 10000/10000 agreement
+Progress float32, current, 3 workers: 192/10000 images in 0.2 s
+Progress float32, current, 3 workers: 10000/10000 images in 11.7 s
+Full float32, current, 3 workers 11.6744 s 9688/10000 correct 10000/10000 agreement
+Progress float32, combined_full, 3 workers: 192/10000 images in 0.1 s
+Progress float32, combined_full, 3 workers: 10000/10000 images in 3.2 s
+Full float32, combined_full, 3 workers 3.1542 s 9688/10000 correct 10000/10000 agreement
+Progress float32, current, 4 workers: 256/10000 images in 0.2 s
+Progress float32, current, 4 workers: 10000/10000 images in 11.2 s
+Full float32, current, 4 workers 11.2177 s 9688/10000 correct 10000/10000 agreement
+Progress float32, combined_full, 4 workers: 256/10000 images in 0.1 s
+Progress float32, combined_full, 4 workers: 10000/10000 images in 3.5 s
+Full float32, combined_full, 4 workers 3.4967 s 9688/10000 correct 10000/10000 agreement
+Progress float32, combined_box, 4 workers: 256/10000 images in 0.1 s
+Progress float32, combined_box, 4 workers: 10000/10000 images in 2.4 s
+Full float32, combined_box, 4 workers 2.3619 s 9688/10000 correct 10000/10000 agreement
+Progress float32, scikit-learn, 4 workers: 256/10000 images in 1.9 s
+Progress float32, scikit-learn, 4 workers: 7680/10000 images in 57.4 s
+Progress float32, scikit-learn, 4 workers: 10000/10000 images in 74.8 s
+Full float32, scikit-learn, 4 workers 74.8320 s 9688/10000 correct 10000/10000 agreement
+Ordered float32 neighbors {'current': {'exact_ordered_queries': 128, 'max_absolute_squared_distance_error': 0.0}, 'combined_full': {'exact_ordered_queries': 128, 'max_absolute_squared_distance_error': 0.0}, 'combined_box': {'exact_ordered_queries': 128, 'max_absolute_squared_distance_error': 0.0}}
+Complete. Zero process swap used.
+EXIT 0
